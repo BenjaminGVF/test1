@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dulceencargo.controller.PedidoController">
+
+    <top>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="15.0" right="15.0" bottom="5.0" left="15.0"/>
+            </padding>
+            <Label text="Dulce Encargo - Pedidos">
+                <font>
+                    <Font name="System Bold" size="18.0"/>
+                </font>
+            </Label>
+            <!-- I4: indicadores permanentes (cantidad y suma de precios) -->
+            <HBox spacing="40.0">
+                <Label fx:id="cantidadLabel" text="Pedidos registrados: 0">
+                    <font>
+                        <Font name="System Bold" size="13.0"/>
+                    </font>
+                </Label>
+                <Label fx:id="totalLabel" text="Total en pedidos: $0">
+                    <font>
+                        <Font name="System Bold" size="13.0"/>
+                    </font>
+                </Label>
+            </HBox>
+            <HBox spacing="10.0">
+                <Label text="Buscar:"/>
+                <TextField fx:id="busquedaField" prefWidth="320.0"
+                           promptText="Código, nombre o RUT del cliente"/>
+            </HBox>
+            <HBox spacing="10.0">
+                <Button text="Nuevo pedido" onAction="#onNuevo"/>
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="pedidoTable" prefHeight="400.0" prefWidth="950.0" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="codigoColumn" text="Código" prefWidth="90.0"/>
+                <TableColumn fx:id="tipoColumn" text="Tipo" prefWidth="150.0"/>
+                <TableColumn fx:id="clienteColumn" text="Cliente" prefWidth="200.0"/>
+                <TableColumn fx:id="saborColumn" text="Sabor" prefWidth="110.0"/>
+                <TableColumn fx:id="estadoColumn" text="Estado" prefWidth="130.0"/>
+                <TableColumn fx:id="precioColumn" text="Precio ($)" prefWidth="110.0"/>
+                <TableColumn fx:id="horasColumn" text="Horas prep." prefWidth="100.0"/>
+            </columns>
+            <BorderPane.margin>
+                <Insets top="10.0" right="15.0" bottom="10.0" left="15.0"/>
+            </BorderPane.margin>
+        </TableView>
+    </center>
+
+    <bottom>
+        <Label fx:id="mensajeLabel" text="">
+            <BorderPane.margin>
+                <Insets top="5.0" right="15.0" bottom="15.0" left="15.0"/>
+            </BorderPane.margin>
+        </Label>
+    </bottom>
+</BorderPane>
